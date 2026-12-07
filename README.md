@@ -16,7 +16,8 @@ completely.
 
 ## Steps
 
-1. Open this folder on its own in VS Code (File > Open Folder, not added to a
+1. Create a venv with any Python 3.10+ (`python -m venv .venv`), open this
+   folder on its own in VS Code (File > Open Folder, not added to a
    multi-root workspace) and select the `.venv` interpreter.
 2. Testing panel: Refresh Tests, then Run All Tests.
 3. Without refreshing, Run All Tests again. Repeat a few times, with and
@@ -39,7 +40,7 @@ Get-ChildItem "$env:APPDATA\Code\logs\$(Get-Date -Format yyyyMMdd)*" -Directory 
 
 A window's log can sit under an older session folder, so this searches all of
 today's. Coverage runs fail with exit code 1 (and show every test as skipped)
-unless `coverage` is installed in `.venv`.
+unless `coverage` is installed in the venv (`.venv\Scripts\python -m pip install coverage`).
 
 Expected: `ids=10  subtest-file=3` on every run. The bug shows as
 `ids=5  subtest-file=0`.
